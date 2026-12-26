@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>OPI70D|B84E39|STATIC</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#ffefcd;background:#142326;font:16px/1.2 Arial,sans-serif}
+main{padding:14px 18px;min-height:100vh;border-left:9px solid #ffc06d}
+header{display:flex;justify-content:space-between;font:bold 13px monospace;letter-spacing:1px;color:#ffca83}
+h1{font:bold 26px/1.1 Georgia,serif;margin:12px 0}
+p{margin:8px 0}
+#code{display:inline-block;font: bold 20px monospace;letter-spacing:1px;color:#ffd9ad}
+#js{color:#ffa687}#js.on{color:#8cf0c4}
+button{color:#142326;background:#ffca83;font:bold 15px Arial;padding:9px 16px;border:0;cursor:pointer}
+button:disabled{opacity:.55}button:focus{outline:2px solid white;outline-offset:3px}
+#track{height:5px;margin:12px 0;background:#355055}
+#bar{width:24%;height:100%;background:#a2e8cc;animation:sweep 1.6s ease-in-out infinite alternate}
+@keyframes sweep{from{transform:translateX(0)}to{transform:translateX(315%)}}
+small{display:block;color:#b9c9c6;font-size:13px;margin-top:12px}
+</style>
+</head>
+<body>
+<main>
+<header><span>OPI / CONTROL</span><span>70D · B84E39</span></header>
+<h1>HTML виден · STATIC</h1>
+<p id="js">JS — нет сигнала</p>
+<p>Запрос <span id="code">—</span></p>
+<div id="track"><div id="bar"></div></div>
+<button id="btn" type="button" disabled>Проверить ввод</button>
+<small>Только тестовый номер. Данные матча не нужны.</small>
+</main>
+<script>
+(function(){
+'use strict';
+var js=document.getElementById('js'),code=document.getElementById('code'),btn=document.getElementById('btn');
+var match=/^#([0-9]{8})$/.exec(location.hash);
+js.className='on';
+if(!match){js.textContent='JS работает · нужен # и 8 цифр';return;}
+var request=match[1];
+code.textContent=request;
+js.textContent='JS работает · READY';
+document.title='OPI70D|B84E39|READY|'+request;
+btn.disabled=false;
+btn.addEventListener('click',function(){
+ if(btn.disabled)return;
+ btn.disabled=true;
+ btn.textContent='Ввод получен · CLICK';
+ document.title='OPI70D|B84E39|CLICK|'+request;
+});
+}());
+</script>
+</body>
+</html>
